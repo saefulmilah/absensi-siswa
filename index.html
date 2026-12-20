@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABSENSI SISWA - SDN PANONGAN 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+                .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .dashboard-container {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 95%;
+            max-width: 1200px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h2 {
+            font-size: 1.5em;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .absen-panel {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .clock {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .absen-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn-absen {
+            padding: 20px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-masuk {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-absen:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-absen:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .stat-card .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .log-table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .log-table th,
+        .log-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .laporan-mode-btn { padding: 10px 22px; border: 2px solid #c9d2ea; background: #eef0fb; color: #333; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .laporan-mode-btn.active { background: #1b2a6b; border-color: #1b2a6b; color: #fff; }
+        .laporan-status-btn { padding: 10px 22px; border: 2px solid #c9d2ea; background: #eef0fb; color: #333; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .laporan-status-btn.active-hadir { background: #28a745; border-color: #28a745; color: #fff; }
+        .laporan-status-btn.active-belum { background: #dc3545; border-color: #dc3545; color: #fff; }
+        .laporan-ringkasan { display: flex; gap: 16px; flex-wrap: wrap; margin: 18px 0; }
+        .laporan-kartu { flex: 1; min-width: 160px; background: #f7f8fc; border: 1px solid #d7dcee; border-radius: 14px; padding: 16px; text-align: center; }
+        .laporan-kartu .label { color: #666; font-weight: 700; }
+        .laporan-kartu .nilai { font-size: 2em; font-weight: 800; color: #1b2a6b; }
+        .laporan-kartu.hijau .nilai { color: #28a745; }
+        .laporan-kartu.merah { background: #fff3f3; border-color: #dc3545; }
+        .laporan-kartu.merah .nilai { color: #dc3545; }
+        .laporan-judul-periode { color: #1b2a6b; font-weight: 800; font-size: 1.1em; margin: 6px 0 12px; }
+        .tanda-hadir { color: #28a745; font-weight: 800; font-size: 1.15em; }
+        .tanda-tidak { color: #dc3545; font-weight: 800; }
+        .log-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-masuk {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .admin-panel {
+            padding: 20px;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .settings-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .settings-section h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .modal-header h3 {
+            margin-left: 10px;
+        }
+
+        .camera-container {
+            position: relative;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .camera-container video {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .camera-container canvas {
+            display: none;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .barcode-registration-card {
+            background: #fff;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .barcode-registration-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .barcode-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            text-align: center;
+            letter-spacing: 1px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .barcode-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .absen-buttons {
+                flex-direction: column;
+            }
+
+            .nav-tab {
+                flex: 0 0 auto;
+                padding: 15px 18px;
+            }
+
+            .tab-content {
+                padding: 20px 15px;
+            }
+
+            .dashboard-header {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 15px 20px;
+            }
+
+            .clock {
+                font-size: 2em;
+            }
+
+            .modal-content {
+                margin: 20px;
+                width: calc(100% - 40px);
+            }
+        }
+        .btn-orange {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-orange:hover { opacity: 0.9; }
+        .btn-orange:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .foto-thumb {
+            width: 64px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: block;
+        }
+
+        .foto-placeholder {
+            width: 64px;
+            height: 80px;
+            border-radius: 8px;
+            border: 2px dashed #c3cad9;
+            background: #f3f5f9;
+            color: #888;
+            font-size: 0.72em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4px;
+        }
+
+        .siswa-checkbox { width: 20px; height: 20px; cursor: pointer; accent-color: #667eea; }
+        tr.siswa-terpilih { background: #eef1ff; }
+
+
+        .toolbar-cetak {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 15px 0 5px;
+        }
+
+        .toolbar-cetak input[type="text"], .toolbar-cetak select {
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="logo">📋</div>
+        <h1>ABSENSI SISWA</h1>
+        <p id="schoolNameDisplay" style="color: #667eea; font-size: 1.2em; font-weight: 700; margin-bottom: 8px;">SDN PANONGAN 1</p>
+        <p>Silakan masuk ke akun Anda</p>
+        
+        
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="Masukkan username" autocomplete="username" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Masukkan password" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn">Masuk</button>
+        </form>
+
+        <div style="margin-top: 26px;">
+            <a href="https://www.instagram.com/asep_saefulmilah/" target="_blank" rel="noopener noreferrer" title="Instagram Asep Saeful Milah" style="display: inline-flex; align-items: center; gap: 8px; color: #666; text-decoration: none; font-size: 0.95em;">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0">
+                            <stop offset="0" stop-color="#feda75"/>
+                            <stop offset="0.35" stop-color="#fa7e1e"/>
+                            <stop offset="0.6" stop-color="#d62976"/>
+                            <stop offset="0.85" stop-color="#962fbf"/>
+                            <stop offset="1" stop-color="#4f5bd5"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGradient)"/>
+                    <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+                    <circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/>
+                </svg>
+                <span>Created by <strong style="color: #333;">Asep Saeful Milah</strong></span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Dashboard Pegawai -->
+    <div class="dashboard-container" id="dashboardPegawai">
+        <div class="dashboard-header">
+            <h2>Dashboard Pegawai</h2>
+            <div class="user-info">
+                <span id="userNameDisplay"></span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('home', this)">Beranda</button>
+            <button class="nav-tab" onclick="switchTab('absen', this)">Absen Masuk</button>
+        </div>
+
+        <div class="tab-content active" id="homeTab">
+            <h3>Nama Pegawai</h3>
+            <h2 id="pegawaiName">Peserta</h2>
+
+            <h4 style="margin-top: 30px; margin-bottom: 15px;">Rekap Kehadiran Bulan Ini</h4>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Absen Bulan Ini</h3>
+                    <div class="stat-value" id="totalAbsenBulan">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Siswa Hadir Bulan Ini</h3>
+                    <div class="stat-value" id="siswaHadirBulan">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Absen Hari Ini</h3>
+                    <div class="stat-value" id="absenHariIni">0</div>
+                </div>
+            </div>
+
+            <h4 style="margin-top: 30px; margin-bottom: 15px;">Log Absensi Terbaru</h4>
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Nama Siswa</th>
+                        <th>Masuk</th>
+                    </tr>
+                </thead>
+                <tbody id="logAbsensi">
+                    <tr>
+                        <td colspan="3" style="text-align: center;">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tab-content" id="absenTab">
+            <div class="absen-panel">
+                <div class="clock" id="clock">00:00:00</div>
+                <div class="date" id="date">Senin, 01 Jan 2026</div>
+
+                <div style="max-width: 440px; margin: 30px auto;">
+                    <h3 style="margin-bottom: 10px;">🎫 Absen Masuk via Barcode</h3>
+                    <p style="color: #666; margin-bottom: 15px;">Scan barcode kartu siswa (NISN) di gerbang atau ketik NISN tersebut, lalu tekan Absen.</p>
+                    <input type="text" id="barcodeInput" class="barcode-input" placeholder="Scan atau ketik NISN siswa..." autocomplete="off" autocapitalize="characters" spellcheck="false"
+                           onkeydown="if(event.key === 'Enter') { event.preventDefault(); absenMasuk(); }">
+                    <button class="btn-absen btn-masuk" id="btnMasuk" onclick="absenMasuk()" style="width: 100%; margin-top: 10px;">Absen Masuk</button>
+                    <p id="absenStatus" style="margin-top: 15px; font-weight: 600;">Belum ada siswa yang absen hari ini.</p>
+                    <button class="btn-secondary" onclick="startBarcodeCamera()" style="width: 100%; margin-top: 10px;">📷 Scan Kamera</button>
+                    <div id="cameraPanel" class="camera-container" style="display: none; margin-top: 15px;">
+                        <video id="studentCameraVideo" playsinline muted autoplay></video>
+                        <canvas id="studentBarcodeCanvas" style="display: none; width: 100%;"></canvas>
+                        <button class="btn-secondary" onclick="stopBarcodeCamera()" style="width: 100%; margin-top: 10px;">⏹ Stop Kamera</button>
+                    </div>
+                </div>
+
+                <div id="absenMessage" style="margin-top: 30px; font-size: 1.1em;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dashboard Admin -->
+    <div class="dashboard-container" id="dashboardAdmin">
+        <div class="dashboard-header">
+            <h2>Dashboard Admin</h2>
+            <div class="user-info">
+                <span>Admin</span>
+                <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchAdminTab('dashboard', this)">Dashboard</button>
+            <button class="nav-tab" onclick="switchAdminTab('barcodeRegistration', this)">Pendaftaran Siswa</button>
+            <button class="nav-tab" onclick="switchAdminTab('pegawai', this)">Pegawai</button>
+            <button class="nav-tab" onclick="switchAdminTab('laporan', this)">Laporan</button>
+            <button class="nav-tab" onclick="switchAdminTab('pengaturan', this)">Pengaturan</button>
+            
+        </div>
+
+        <div class="tab-content active" id="dashboardTab">
+            <h3>Ringkasan Hari Ini</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Siswa Terdaftar</h3>
+                    <div class="stat-value" id="totalBarcode">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Hadir Hari Ini</h3>
+                    <div class="stat-value" id="hadirHariIni">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Belum Absen</h3>
+                    <div class="stat-value" id="belumAbsen">0</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-content" id="barcodeRegistrationTab">
+            <div class="admin-panel">
+                <div class="barcode-registration-card">
+                    <h3>🎫 Pendaftaran Siswa</h3>
+
+                    <div class="success-message" id="barcodeSuccessMessage"></div>
+                    <div class="error-message" id="barcodeErrorMessage"></div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="barcodeNamaSiswa">Nama Lengkap Siswa</label>
+                            <input type="text" id="barcodeNamaSiswa" placeholder="Nama lengkap siswa" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="barcodeNisn">NISN</label>
+                            <input type="text" id="barcodeNisn" placeholder="10 digit NISN" autocomplete="off" inputmode="numeric" maxlength="10" oninput="this.value = this.value.replace(/\D/g, '')">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="barcodeTanggalLahir">Tanggal Lahir</label>
+                            <input type="date" id="barcodeTanggalLahir">
+                        </div>
+                        <div class="form-group">
+                            <label for="barcodeKelas">Kelas</label>
+                            <input type="text" id="barcodeKelas" placeholder="Mis. 6A" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="barcodeFoto">Unggah Foto Siswa</label>
+                            <input type="file" id="barcodeFoto" accept="image/*" onchange="previewFotoSiswa(this)">
+                            <div id="fotoSiswaPreview" style="margin-top: 10px; display: none;">
+                                <img id="fotoSiswaPreviewImg" alt="Foto siswa" class="foto-thumb">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-controls">
+                        <button class="btn-success" onclick="addBarcode()">➕ Tambah / Perbarui Data Siswa</button>
+                    </div>
+
+                    <div class="admin-controls">
+                        <button class="btn-primary" onclick="document.getElementById('barcodeImportFile').click()">📥 Impor Excel (.xlsx)</button>
+                        <button class="btn-secondary" onclick="exportBarcodeXlsx()">📤 Ekspor Excel (.xlsx)</button>
+                        <button class="btn-secondary" onclick="downloadTemplate()">📄 Unduh Template</button>
+                        <input type="file" id="barcodeImportFile" accept=".xlsx,.xls" style="display: none;" onchange="importBarcodeXlsx()">
+                        <input type="file" id="tableFotoInput" accept="image/*" style="display: none;" onchange="uploadFotoDariTabel(this)">
+                    </div>
+
+                    <div class="toolbar-cetak">
+                        <input type="text" id="cariSiswa" placeholder="Cari nama / NISN..." autocomplete="off" oninput="loadBarcodeList()" style="flex: 2; min-width: 180px;">
+                        <select id="filterKelasSiswa" onchange="loadBarcodeList()" style="flex: 1; min-width: 150px;">
+                            <option value="">Kelas: Semua</option>
+                        </select>
+                        <button class="btn-orange" id="btnCetakTerpilih" onclick="cetakKartuTerpilih()" disabled>🖨️ Cetak Terpilih (0)</button>
+                        <button class="btn-secondary" style="flex: none;" onclick="cetakSemuaKartu()">🖨️ Cetak Semua</button>
+                    </div>
+                    <p id="barcodeTotal" style="margin: 10px 0; font-weight: 600;">0 siswa terdaftar</p>
+                    <p id="pilihanCetakInfo" style="margin: 0 0 10px; font-weight: 600; color: #1b2a6b;">0 siswa dipilih</p>
+
+                    <div class="barcode-list" style="overflow-x: auto;">
+                        <h4 style="margin-bottom: 15px; color: #333;">Daftar Siswa Terdaftar</h4>
+                        <table class="log-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="pilihSemuaSiswa" class="siswa-checkbox" title="Pilih semua yang tampil" onchange="togglePilihSemua(this)"></th>
+                                    <th>Pratinjau</th>
+                                    <th>Foto</th>
+                                    <th>Nama Siswa</th>
+                                    <th>NISN</th>
+                                    <th>Kelas</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="barcodeListBody">
+                                <tr><td colspan="7" style="text-align: center;">Belum ada siswa terdaftar</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="pegawaiTab">
+            <div class="admin-panel">
+                <h3>Tambah Admin</h3>
+                <p style="color: #666; margin-bottom: 15px;">Tambah akun baru. Hanya fitur tambah, tanpa edit atau hapus.</p>
+                <div class="admin-controls">
+                    <input type="text" id="adminUsername" placeholder="Username (mis. guru)" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex: 2; min-width: 180px; padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                    <select id="adminRole" style="padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="admin">admin</option>
+                        <option value="guru">guru</option>
+                    </select>
+                    <input type="password" id="adminPassword" placeholder="Password" autocomplete="new-password" style="flex: 2; min-width: 160px; padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                    <button class="btn-primary" onclick="tambahAdmin()">➕ Tambah Admin</button>
+                </div>
+
+                <h3 style="margin-top: 30px;">Data Pegawai</h3>
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Peran</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablePegawai">
+                        <tr>
+                            <td colspan="2" style="text-align: center;">Memuat...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-content" id="laporanTab">
+            <div class="admin-panel">
+                <h3>Laporan Absensi</h3>
+                <div class="admin-controls">
+                    <button class="laporan-mode-btn active" id="modeLaporanHarian" onclick="setModeLaporan('harian')">Harian</button>
+                    <button class="laporan-mode-btn" id="modeLaporanMingguan" onclick="setModeLaporan('mingguan')">Mingguan</button>
+                    <button class="laporan-mode-btn" id="modeLaporanBulanan" onclick="setModeLaporan('bulanan')">Bulanan</button>
+                </div>
+                <div class="admin-controls">
+                    <input type="date" id="filterTanggal" style="padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                    <input type="month" id="filterBulan" style="padding: 8px; border-radius: 5px; border: 1px solid #ddd; display: none;">
+                    <select id="filterKelasLaporan" style="padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                        <option value="">Kelas: Semua</option>
+                    </select>
+                    <button class="btn-primary" onclick="filterLaporan()">🔍 Terapkan</button>
+                    <button class="btn-primary" onclick="cetakPDF()">🖨️ Cetak Laporan</button>
+                </div>
+                <div id="laporanIsi">
+                    <p style="text-align: center; color: #666;">Memuat data...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="pengaturanTab">
+            <div class="admin-panel">
+                <h3>Pengaturan Sekolah</h3>
+
+                <div class="settings-section">
+                    <h3>Identitas Sekolah</h3>
+                    <div class="form-group">
+                        <label for="namaSekolah">Nama Sekolah</label>
+                        <input type="text" id="namaSekolah" placeholder="Mis. SDN PANONGAN 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="alamatSekolah">Alamat Sekolah</label>
+                        <input type="text" id="alamatSekolah" placeholder="Mis. Jl. Raya Panongan No. 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="namaKepalaSekolah">Nama Kepala Sekolah</label>
+                        <input type="text" id="namaKepalaSekolah" placeholder="Nama kepala sekolah">
+                    </div>
+                    <div class="form-group">
+                        <label for="logoLogoSekolah">Unggah Logo</label>
+                        <input type="file" id="logoLogoSekolah" accept="image/*" onchange="previewLogoSekolah(this)">
+                        <div id="logoPreview" style="margin-top: 10px; display: none;">
+                            <img id="logoPreviewImg" alt="Logo sekolah" style="max-width: 120px; max-height: 80px; border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="tandaTanganKepalaSekolah">Unggah Tanda Tangan Kepala Sekolah</label>
+                        <input type="file" id="tandaTanganKepalaSekolah" accept="image/*" onchange="previewTandaTangan(this)">
+                        <div id="tandaTanganPreview" style="margin-top: 10px; display: none;">
+                            <img id="tandaTanganPreviewImg" alt="Tanda tangan kepala sekolah" style="max-width: 260px; max-height: 110px; border-radius: 8px; border: 1px solid #ddd; background: #fff;">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="simpanPengaturan()">💾 Simpan Pengaturan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bwip-js@4.1.2/dist/bwip-js-min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // ---- Supabase: data online bersama untuk semua perangkat ----
+        const SUPABASE_URL = 'https://kspxjiygxqiemsfolqrl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtzcHhqaXlneHFpZW1zZm9scXJsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MjU0NDgsImV4cCI6MjExMzMwMTQ0OH0.75--G0QfCksRaidnS_q53ig-xGZT1veNL8EvrJ17ojA';
+        let supabaseClient = null;
+        let currentUser = null;
+        let users = [];        // dari tabel profiles: { id, username, role, name }
+        let absenData = [];    // dari tabel absensi, bentuk lama: { code, name, kelas, date, time, type, recordedBy }
+        let barcodeData = [];  // dari tabel siswa, bentuk lama: { id, code, nisn, nama, tanggalLahir, kelas, foto }
+        let schoolSettings = {
+            namaSekolah: 'SDN PANONGAN 1',
+            alamatSekolah: '',
+            namaKepalaSekolah: '',
+            logo: '',
+            tandaTangan: ''
+        };
+        let pendingFotoSiswa = '';
+        let pendingFotoId = null;
+        const selectedSiswaIds = new Set();
+
+        function getSupabase() {
+            if (supabaseClient) return supabaseClient;
+            if (typeof supabase === 'undefined' || !supabase.createClient) {
+                throw new Error('Library Supabase belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+            }
+            supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            return supabaseClient;
+        }
+
+        function pesanError(error, konteks) {
+            const pesan = String((error && error.message) || error || '');
+            if (/failed to fetch|network|load failed/i.test(pesan)) {
+                return 'Tidak bisa terhubung ke server. Periksa koneksi internet, lalu coba lagi.';
+            }
+            return konteks + (pesan ? ' (' + pesan + ')' : '');
+        }
+
+        function dataUrlKeBlob(dataUrl) {
+            const bagian = String(dataUrl).split(',');
+            const mime = (bagian[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+            const biner = atob(bagian[1] || '');
+            const bytes = new Uint8Array(biner.length);
+            for (let i = 0; i < biner.length; i++) bytes[i] = biner.charCodeAt(i);
+            return new Blob([bytes], { type: mime });
+        }
+
+        async function unggahGambar(dataUrl, path) {
+            const blob = dataUrlKeBlob(dataUrl);
+            const storage = getSupabase().storage.from('foto');
+            const { error } = await storage.upload(path, blob, {
+                upsert: true,
+                contentType: blob.type,
+                cacheControl: '3600'
+            });
+            if (error) throw error;
+            const { data } = storage.getPublicUrl(path);
+            return data.publicUrl + '?v=' + Date.now();
+        }
+
+        function mapSiswa(row) {
+            return {
+                id: row.id,
+                code: String(row.nisn || ''),
+                nisn: String(row.nisn || ''),
+                nama: row.nama || '',
+                tanggalLahir: row.tanggal_lahir || '',
+                kelas: row.kelas || '',
+                foto: row.foto_url || ''
+            };
+        }
+
+        async function muatSemuaData() {
+            const sb = getSupabase();
+            const [siswaRes, profilesRes, pengaturanRes] = await Promise.all([
+                sb.from('siswa').select('*').order('nama', { ascending: true }),
+                sb.from('profiles').select('*').order('username', { ascending: true }),
+                sb.from('pengaturan').select('*').eq('id', 1).maybeSingle()
+            ]);
+            if (siswaRes.error) throw siswaRes.error;
+            if (profilesRes.error) throw profilesRes.error;
+            if (pengaturanRes.error) throw pengaturanRes.error;
+
+            barcodeData = (siswaRes.data || []).map(mapSiswa);
+            users = (profilesRes.data || []).map(function(u) {
+                return { id: u.id, username: u.username, role: u.role, name: u.username };
+            });
+            if (pengaturanRes.data) {
+                schoolSettings = {
+                    namaSekolah: pengaturanRes.data.nama_sekolah || 'SDN PANONGAN 1',
+                    alamatSekolah: pengaturanRes.data.alamat_sekolah || '',
+                    namaKepalaSekolah: pengaturanRes.data.nama_kepala_sekolah || '',
+                    logo: pengaturanRes.data.logo_url || '',
+                    tandaTangan: pengaturanRes.data.tanda_tangan_url || ''
+                };
+            }
+
+            // Absensi dimuat semua dengan pagination (sekolah kecil).
+            const siswaById = {};
+            barcodeData.forEach(function(b) { siswaById[String(b.id)] = b; });
+            const usernameById = {};
+            users.forEach(function(u) { usernameById[String(u.id)] = u.username; });
+            const semuaAbsensi = [];
+            const ukuranHalaman = 1000;
+            for (let mulai = 0; ; mulai += ukuranHalaman) {
+                const { data, error } = await sb.from('absensi').select('*')
+                    .order('tanggal', { ascending: true })
+                    .order('jam', { ascending: true })
+                    .range(mulai, mulai + ukuranHalaman - 1);
+                if (error) throw error;
+                semuaAbsensi.push.apply(semuaAbsensi, data || []);
+                if (!data || data.length < ukuranHalaman) break;
+            }
+            absenData = semuaAbsensi.map(function(a) {
+                const siswa = siswaById[String(a.siswa_id)] || {};
+                return {
+                    id: a.id,
+                    siswaId: a.siswa_id,
+                    username: usernameById[String(a.dicatat_oleh)] || '',
+                    recordedBy: usernameById[String(a.dicatat_oleh)] || '',
+                    code: String(a.nisn || siswa.nisn || ''),
+                    name: siswa.nama || '-',
+                    kelas: siswa.kelas || '',
+                    date: a.tanggal,
+                    time: String(a.jam || '').slice(0, 8),
+                    type: 'Masuk',
+                    timestamp: a.created_at || (a.tanggal + 'T' + a.jam)
+                };
+            });
+        }
+
+        async function refreshData() {
+            if (!currentUser) return;
+            try {
+                await muatSemuaData();
+            } catch (error) {
+                alert(pesanError(error, 'Gagal memuat data dari server.'));
+                return;
+            }
+            updateSchoolInfo();
+            if (currentUser.role === 'admin') {
+                loadAdminData();
+                loadBarcodeList();
+            } else {
+                loadUserData();
+            }
+        }
+
+        async function masukDenganSesi(session) {
+            const sb = getSupabase();
+            const { data: profile, error } = await sb.from('profiles')
+                .select('*').eq('id', session.user.id).maybeSingle();
+            if (error) throw error;
+            if (!profile) {
+                await sb.auth.signOut();
+                throw new Error('Akun ini belum punya peran. Hubungi admin sekolah.');
+            }
+            currentUser = {
+                id: profile.id,
+                username: profile.username,
+                role: profile.role,
+                name: profile.username
+            };
+            await muatSemuaData();
+            updateSchoolInfo();
+            showDashboard(currentUser.role);
+        }
+
+        async function initAuth() {
+            loadSchoolSettings();
+            let sb;
+            try {
+                sb = getSupabase();
+            } catch (error) {
+                showError(error.message);
+                return;
+            }
+            try {
+                const { data, error } = await sb.auth.getSession();
+                if (error) throw error;
+                if (data && data.session) {
+                    await masukDenganSesi(data.session);
+                    return;
+                }
+                // Sebelum login, coba baca pengaturan untuk nama/logo sekolah.
+                // RLS hanya mengizinkan pengguna login, jadi kegagalan diabaikan
+                // dan tampilan depan memakai nama bawaan SDN PANONGAN 1.
+                const { data: pengaturan } = await sb.from('pengaturan')
+                    .select('*').eq('id', 1).maybeSingle();
+                if (pengaturan) {
+                    schoolSettings = {
+                        namaSekolah: pengaturan.nama_sekolah || schoolSettings.namaSekolah,
+                        alamatSekolah: pengaturan.alamat_sekolah || '',
+                        namaKepalaSekolah: pengaturan.nama_kepala_sekolah || '',
+                        logo: pengaturan.logo_url || '',
+                        tandaTangan: pengaturan.tanda_tangan_url || ''
+                    };
+                    updateSchoolInfo();
+                }
+            } catch (error) {
+                currentUser = null;
+                showError(pesanError(error, 'Gagal memeriksa sesi login.'));
+            }
+        }
+
+        // Camera globals
+        let barcodeStream = null;
+        let barcodeScanActive = false;
+        let barcodeScanTimer = null;
+        let barcodeScanning = false;
+        let barcodeDetector = null;
+        let zxingReader = null;
+        let zxingHints = null;
+        let clockTimer = null;
+
+        document.addEventListener('DOMContentLoaded', initAuth);
+
+        // Login Handler: username diubah menjadi username@absensi.local
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            if (!username || !password) {
+                showError('Username dan password tidak boleh kosong!');
+                return;
+            }
+            try {
+                const sb = getSupabase();
+                const { data, error } = await sb.auth.signInWithPassword({
+                    email: username + '@absensi.local',
+                    password: password
+                });
+                if (error) {
+                    if (/invalid login credentials/i.test(error.message || '')) {
+                        showError('Username atau password salah!');
+                    } else {
+                        showError(pesanError(error, 'Gagal masuk.'));
+                    }
+                    return;
+                }
+                await masukDenganSesi(data.session);
+            } catch (error) {
+                currentUser = null;
+                showError(pesanError(error, 'Gagal masuk.'));
+            }
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showDashboard(role) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardAdmin').style.display = 'none';
+            document.getElementById('dashboardPegawai').style.display = 'none';
+            if (role === 'admin') {
+                document.getElementById('dashboardAdmin').style.display = 'block';
+                loadAdminData();
+                loadBarcodeList();
+            } else {
+                document.getElementById('dashboardPegawai').style.display = 'block';
+                document.getElementById('userNameDisplay').textContent = currentUser.name;
+                document.getElementById('pegawaiName').textContent = currentUser.name;
+                loadUserData();
+                startClock();
+            }
+        }
+
+        async function logout() {
+            stopBarcodeCamera();
+            if (clockTimer) {
+                clearInterval(clockTimer);
+                clockTimer = null;
+            }
+            try {
+                await getSupabase().auth.signOut();
+            } catch (error) {
+                // Tetap keluar dari tampilan walaupun server tidak terjangkau.
+            }
+            currentUser = null;
+            users = [];
+            absenData = [];
+            barcodeData = [];
+            document.getElementById('dashboardAdmin').style.display = 'none';
+            document.getElementById('dashboardPegawai').style.display = 'none';
+            // login-container is a block centered by body flex; 'flex' here broke its layout
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+            updateSchoolInfo();
+        }
+
+        // Clock
+        function startClock() {
+            updateClock();
+            if (clockTimer) clearInterval(clockTimer);
+            clockTimer = setInterval(updateClock, 1000);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('clock');
+            const dateEl = document.getElementById('date');
+            if (clockEl) clockEl.textContent = now.toLocaleTimeString('id-ID');
+            if (dateEl) dateEl.textContent = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Tab Switching
+        function switchTab(tab, btn) {
+            document.querySelectorAll('#dashboardPegawai .nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#dashboardPegawai .tab-content').forEach(c => c.classList.remove('active'));
+
+            if (btn) btn.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+
+            if (tab === 'absen') {
+                refreshData().then(updateAbsenStatus);
+                setTimeout(() => document.getElementById('barcodeInput').focus(), 100);
+            } else {
+                stopBarcodeCamera();
+                refreshData();
+            }
+        }
+
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('#dashboardAdmin .nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('#dashboardAdmin .tab-content').forEach(c => c.classList.remove('active'));
+
+            if (btn) btn.classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+
+            const renderTab = function() {
+                if (tab === 'dashboard' || tab === 'pegawai') loadAdminData();
+                if (tab === 'barcodeRegistration') loadBarcodeList();
+                if (tab === 'laporan') {
+                    const bulanInput = document.getElementById('filterBulan');
+                    if (bulanInput && !bulanInput.value) bulanInput.value = getLocalMonthString(new Date());
+                    const tanggalInput = document.getElementById('filterTanggal');
+                    if (tanggalInput && !tanggalInput.value) tanggalInput.value = getLocalDateString(new Date());
+                    filterLaporan();
+                }
+                if (tab === 'pengaturan') loadSchoolSettings();
+            };
+            renderTab();
+            refreshData().then(renderTab);
+        }
+
+        // Absen Function
+        function findBarcode(code) {
+            const needle = String(code || '').trim().toLowerCase();
+            return barcodeData.find(b =>
+                String(b.code).trim().toLowerCase() === needle ||
+                String(b.nisn || '').trim().toLowerCase() === needle);
+        }
+
+        // Identity of the person an attendance row belongs to (student code, legacy: username)
+        function personKey(a) {
+            return a.code ? 'code:' + String(a.code).toLowerCase() : 'user:' + a.username;
+        }
+
+        async function absenMasuk() {
+            if (!currentUser) return;
+
+            const input = document.getElementById('barcodeInput');
+            if (!input) return;
+
+            const code = input.value.trim();
+            if (!code) {
+                alert('Scan atau masukkan NISN terlebih dahulu!');
+                input.focus();
+                return;
+            }
+
+            let record = findBarcode(code);
+            if (!record) {
+                // Data mungkin baru ditambah admin di perangkat lain.
+                try {
+                    await muatSemuaData();
+                    record = findBarcode(code);
+                } catch (error) {
+                    alert(pesanError(error, 'Gagal memuat data siswa dari server.'));
+                    return;
+                }
+            }
+            if (!record) {
+                alert('NISN tidak terdaftar! Coba scan ulang.');
+                input.select();
+                input.focus();
+                return;
+            }
+
+            const now = new Date();
+            const today = getLocalDateString(now);
+            const jam = [now.getHours(), now.getMinutes(), now.getSeconds()]
+                .map(function(n) { return String(n).padStart(2, '0'); }).join(':');
+            const namaSiswa = record.nama || currentUser.name;
+
+            const existing = absenData.find(a =>
+                a.date === today && a.type === 'Masuk' &&
+                a.code && String(a.code).toLowerCase() === String(record.code).toLowerCase());
+            if (existing) {
+                alert(namaSiswa + ' sudah absen masuk hari ini pada ' + existing.time + '!');
+                input.value = '';
+                input.focus();
+                return;
+            }
+
+            let inserted;
+            try {
+                const { data, error } = await getSupabase().from('absensi').insert({
+                    siswa_id: record.id,
+                    nisn: record.nisn,
+                    tanggal: today,
+                    jam: jam,
+                    dicatat_oleh: currentUser.id
+                }).select().single();
+                if (error) throw error;
+                inserted = data;
+            } catch (error) {
+                if (error && (error.code === '23505' || /duplicate|unique/i.test(error.message || ''))) {
+                    // Sudah dicatat perangkat lain pada hari yang sama.
+                    try { await muatSemuaData(); } catch (e) { /* abaikan */ }
+                    const sudah = absenData.find(a => a.date === today && String(a.code) === String(record.code));
+                    alert(namaSiswa + ' sudah absen masuk hari ini' + (sudah ? ' pada ' + sudah.time : '') + '!');
+                    input.value = '';
+                    updateAbsenStatus();
+                    loadUserData();
+                    input.focus();
+                    return;
+                }
+                alert(pesanError(error, 'Gagal menyimpan absensi ke server.'));
+                return;
+            }
+
+            absenData.push({
+                id: inserted.id,
+                siswaId: record.id,
+                username: currentUser.username,
+                recordedBy: currentUser.username,
+                code: record.code,
+                name: namaSiswa,
+                kelas: record.kelas || '',
+                date: today,
+                time: jam,
+                type: 'Masuk',
+                timestamp: inserted.created_at || now.toISOString()
+            });
+            stopBarcodeCamera();
+
+            input.value = '';
+            const message = document.getElementById('absenMessage');
+            if (message) {
+                message.innerHTML = '<div style="color: #155724; background: #d4edda; padding: 15px; border-radius: 8px;">✅ Absen Masuk berhasil: <strong>' +
+                    escapeHtml(namaSiswa) + '</strong>' +
+                    (record.kelas ? ' (' + escapeHtml(record.kelas) + ')' : '') +
+                    ' pada ' + escapeHtml(jam) + '</div>';
+                setTimeout(() => { message.innerHTML = ''; }, 5000);
+            }
+
+            updateAbsenStatus();
+            loadUserData();
+            input.focus();
+        }
+
+        function updateAbsenStatus() {
+            const status = document.getElementById('absenStatus');
+            if (!status || !currentUser) return;
+
+            const today = getLocalDateString(new Date());
+            const todayEntries = absenData.filter(a =>
+                a.date === today && a.type === 'Masuk' &&
+                (a.recordedBy || a.username) === currentUser.username);
+            const count = new Set(todayEntries.map(personKey)).size;
+            const last = todayEntries[todayEntries.length - 1];
+
+            status.textContent = count === 0
+                ? 'Belum ada siswa yang absen hari ini.'
+                : '✅ ' + count + ' siswa sudah absen hari ini' +
+                  (last ? '. Terakhir: ' + (last.name || '-') + ' (' + last.time + ')' : '.');
+            status.style.color = count === 0 ? '#666' : '#155724';
+        }
+
+        function getLocalDateString(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function isSameDay(dateString, date) {
+            return dateString === getLocalDateString(date);
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function getLocalMonthString(date) {
+            return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+        }
+
+        // 'YYYY-MM-DD' -> local date (new Date(str) parses as UTC and can shift a day)
+        function formatLocalDate(dateString) {
+            const parts = String(dateString || '').split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return String(dateString || '-');
+            return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('id-ID');
+        }
+
+        // Load User Data
+        function loadUserData() {
+            if (!currentUser) return;
+            const now = new Date();
+            const thisMonth = getLocalMonthString(now);
+            const today = getLocalDateString(now);
+            const mine = absenData.filter(a =>
+                (a.recordedBy || a.username) === currentUser.username && a.type === 'Masuk' && a.date);
+            const userAbsen = mine.filter(a => a.date.startsWith(thisMonth));
+
+            document.getElementById('totalAbsenBulan').textContent = userAbsen.length;
+            document.getElementById('siswaHadirBulan').textContent = new Set(userAbsen.map(personKey)).size;
+            document.getElementById('absenHariIni').textContent =
+                new Set(mine.filter(a => a.date === today).map(personKey)).size;
+
+            const rows = userAbsen.slice()
+                .sort((a, b) => String(b.timestamp || b.date + b.time).localeCompare(String(a.timestamp || a.date + a.time)))
+                .slice(0, 10)
+                .map(a => '<tr><td>' + escapeHtml(formatLocalDate(a.date)) + '</td>' +
+                          '<td>' + escapeHtml(a.name || '-') + '</td>' +
+                          '<td>' + escapeHtml(a.time || '-') + '</td></tr>')
+                .join('');
+
+            document.getElementById('logAbsensi').innerHTML =
+                rows || '<tr><td colspan="3" style="text-align: center;">Belum ada data</td></tr>';
+            updateAbsenStatus();
+        }
+
+        // Load Admin Data
+        function loadAdminData() {
+            const today = getLocalDateString(new Date());
+            const todayAbsen = absenData.filter(a => a.date === today && a.type === 'Masuk');
+            const hadir = new Set(todayAbsen.map(personKey)).size;
+
+            document.getElementById('totalBarcode').textContent = barcodeData.length;
+            document.getElementById('hadirHariIni').textContent = hadir;
+            document.getElementById('belumAbsen').textContent = Math.max(0, barcodeData.length - hadir);
+
+            const bulanInput = document.getElementById('filterBulan');
+            if (bulanInput && !bulanInput.value) bulanInput.value = getLocalMonthString(new Date());
+
+            const pegawaiHtml = users.map(u =>
+                '<tr><td>' + escapeHtml(u.username) + '</td><td>' +
+                escapeHtml(u.role === 'admin' ? 'Admin' : 'Guru') + '</td></tr>'
+            ).join('') || '<tr><td colspan="2" style="text-align: center;">Tidak ada data</td></tr>';
+            document.getElementById('tablePegawai').innerHTML = pegawaiHtml;
+        }
+
+        // Barcode Registration Functions
+        async function startBarcodeCamera() {
+            if (barcodeScanActive) return;
+            if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Kamera tidak tersedia. Buka halaman ini lewat HTTPS atau localhost, lalu izinkan akses kamera.');
+                return;
+            }
+
+            if (!('BarcodeDetector' in window) && typeof ZXing === 'undefined') {
+                alert('Library pemindai barcode belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman. Kode tetap bisa diketik manual.');
+                return;
+            }
+
+            const video = document.getElementById('studentCameraVideo');
+            const panel = document.getElementById('cameraPanel');
+            if (panel) panel.style.display = 'block';
+
+            try {
+                try {
+                    barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                } catch (e) {
+                    barcodeStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                }
+            } catch (e) {
+                if (panel) panel.style.display = 'none';
+                alert(e && e.name === 'NotAllowedError'
+                    ? 'Izin kamera ditolak. Izinkan akses kamera di browser, lalu coba lagi.'
+                    : 'Kamera tidak bisa dibuka di perangkat atau browser ini.');
+                return;
+            }
+
+            barcodeScanActive = true;
+            if (video) {
+                video.srcObject = barcodeStream;
+                try { await video.play(); } catch (e) { /* autoplay quirks; stream still shows */ }
+            }
+            if (barcodeScanTimer) clearInterval(barcodeScanTimer);
+            barcodeScanTimer = setInterval(scanBarcodeLoop, 400);
+        }
+
+        function stopBarcodeCamera() {
+            if (barcodeScanTimer) {
+                clearInterval(barcodeScanTimer);
+                barcodeScanTimer = null;
+            }
+            if (barcodeStream && barcodeStream.getTracks) {
+                barcodeStream.getTracks().forEach((track) => track.stop());
+            }
+            barcodeStream = null;
+            barcodeScanActive = false;
+            const video = document.getElementById('studentCameraVideo');
+            if (video) video.srcObject = null;
+            const panel = document.getElementById('cameraPanel');
+            if (panel) panel.style.display = 'none';
+        }
+
+        // Decode a DataMatrix from one camera frame with ZXing.
+        // Needed on Windows, where Chrome/Edge have no built-in BarcodeDetector.
+        function decodeDataMatrix(imageData) {
+            if (typeof ZXing === 'undefined') return '';
+            if (!zxingReader) {
+                zxingHints = new Map();
+                zxingHints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.DATA_MATRIX]);
+                zxingHints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+                zxingReader = new ZXing.MultiFormatReader();
+            }
+            const width = imageData.width;
+            const height = imageData.height;
+            const data = imageData.data;
+            const luminance = new Uint8ClampedArray(width * height);
+            for (let i = 0; i < luminance.length; i++) {
+                const o = i * 4;
+                luminance[i] = (data[o] * 299 + data[o + 1] * 587 + data[o + 2] * 114) / 1000;
+            }
+            // RGBLuminanceSource argument order differs between ZXing versions; try both
+            const sources = [
+                () => new ZXing.RGBLuminanceSource(luminance, width, height),
+                () => new ZXing.RGBLuminanceSource(width, height, luminance)
+            ];
+            for (const makeSource of sources) {
+                try {
+                    const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(makeSource()));
+                    const result = zxingReader.decode(bitmap, zxingHints);
+                    if (result) return result.getText();
+                } catch (e) {
+                    // NotFoundException on most frames: keep scanning
+                }
+            }
+            return '';
+        }
+
+        async function scanBarcodeLoop() {
+            if (!barcodeScanActive || barcodeScanning) return;
+            const video = document.getElementById('studentCameraVideo');
+            const canvas = document.getElementById('studentBarcodeCanvas');
+            const input = document.getElementById('barcodeInput');
+            if (!video || !canvas || !input) return;
+            if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+
+            barcodeScanning = true;
+            try {
+                let code = '';
+
+                // Built-in detector where the platform has one (Android, macOS, ChromeOS)
+                if ('BarcodeDetector' in window && barcodeDetector !== 'unavailable') {
+                    try {
+                        if (!barcodeDetector) {
+                            barcodeDetector = new BarcodeDetector({ formats: ['data_matrix'] });
+                        }
+                        const found = await barcodeDetector.detect(video);
+                        if (found && found.length) code = found[0].rawValue || '';
+                    } catch (e) {
+                        barcodeDetector = 'unavailable'; // fall through to ZXing
+                    }
+                }
+
+                if (!code) {
+                    const scale = Math.min(1, 1280 / video.videoWidth);
+                    canvas.width = Math.round(video.videoWidth * scale);
+                    canvas.height = Math.round(video.videoHeight * scale);
+                    const context = canvas.getContext('2d', { willReadFrequently: true });
+                    if (context) {
+                        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+                        code = decodeDataMatrix(context.getImageData(0, 0, canvas.width, canvas.height));
+                    }
+                }
+
+                if (code) {
+                    stopBarcodeCamera();
+                    input.value = String(code).trim();
+                    absenMasuk();
+                }
+            } catch (e) {
+                // transient frame errors: keep scanning
+            } finally {
+                barcodeScanning = false;
+            }
+        }
+
+        function showBarcodeSuccess(message) {
+            const successDiv = document.getElementById('barcodeSuccessMessage');
+            if (!successDiv) return;
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => { successDiv.style.display = 'none'; }, 3000);
+        }
+
+        function showBarcodeError(message) {
+            const errorDiv = document.getElementById('barcodeErrorMessage');
+            if (!errorDiv) return;
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => { errorDiv.style.display = 'none'; }, 3000);
+        }
+
+        // ---- Gambar: perkecil sebelum disimpan agar muat di browser ----
+        function prosesGambar(file, options) {
+            options = options || {};
+            return new Promise(function(resolve, reject) {
+                if (!file) { resolve(''); return; }
+                if (!/^image\//.test(file.type || '')) {
+                    reject(new Error('File harus berupa gambar.'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = function() { reject(new Error('Gagal membaca file gambar.')); };
+                reader.onload = function(e) {
+                    if (file.type === 'image/svg+xml') { resolve(e.target.result); return; }
+                    const img = new Image();
+                    img.onerror = function() { reject(new Error('Gagal membaca file gambar.')); };
+                    img.onload = function() {
+                        const maxW = options.maxWidth || 600;
+                        const maxH = options.maxHeight || 600;
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        if (options.cropRatio) {
+                            canvas.width = maxW;
+                            canvas.height = maxH;
+                            const scale = Math.max(maxW / img.width, maxH / img.height);
+                            const w = img.width * scale;
+                            const h = img.height * scale;
+                            ctx.drawImage(img, (maxW - w) / 2, (maxH - h) / 2, w, h);
+                        } else {
+                            const scale = Math.min(1, maxW / img.width, maxH / img.height);
+                            canvas.width = Math.max(1, Math.round(img.width * scale));
+                            canvas.height = Math.max(1, Math.round(img.height * scale));
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        }
+                        resolve(canvas.toDataURL(options.mime || 'image/jpeg', options.quality || 0.82));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function previewFotoSiswa(input) {
+            const preview = document.getElementById('fotoSiswaPreview');
+            const previewImg = document.getElementById('fotoSiswaPreviewImg');
+            const file = input.files && input.files[0];
+            if (!file) {
+                pendingFotoSiswa = '';
+                if (preview) preview.style.display = 'none';
+                return;
+            }
+            prosesGambar(file, { maxWidth: 300, maxHeight: 400, cropRatio: true })
+                .then(function(dataUrl) {
+                    pendingFotoSiswa = dataUrl;
+                    if (preview && previewImg) {
+                        previewImg.src = dataUrl;
+                        preview.style.display = 'block';
+                    }
+                })
+                .catch(function(err) { alert(err.message); input.value = ''; });
+        }
+
+        function pilihFotoSiswa(id) {
+            pendingFotoId = id;
+            const input = document.getElementById('tableFotoInput');
+            if (input) input.click();
+        }
+
+        async function uploadFotoDariTabel(input) {
+            const file = input.files && input.files[0];
+            const siswa = barcodeData.find(b => String(b.id) === String(pendingFotoId));
+            input.value = '';
+            if (!file || !siswa) return;
+            try {
+                const dataUrl = await prosesGambar(file, { maxWidth: 300, maxHeight: 400, cropRatio: true });
+                const fotoUrl = await unggahGambar(dataUrl, 'siswa/' + siswa.nisn + '.jpg');
+                const { error } = await getSupabase().from('siswa')
+                    .update({ foto_url: fotoUrl, updated_at: new Date().toISOString() })
+                    .eq('id', siswa.id);
+                if (error) throw error;
+                siswa.foto = fotoUrl;
+                loadBarcodeList();
+                showBarcodeSuccess('Foto ' + (siswa.nama || 'siswa') + ' berhasil disimpan!');
+            } catch (error) {
+                alert(pesanError(error, 'Gagal menyimpan foto ke server.'));
+            }
+        }
+
+        function formatTanggalLahirPanjang(tanggalLahir) {
+            const parts = String(tanggalLahir || '').split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return tanggalLahir || '-';
+            return new Date(parts[0], parts[1] - 1, parts[2])
+                .toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function normalizeTanggalLahir(value) {
+            if (value == null || value === '') return '';
+            if (value instanceof Date && !isNaN(value)) {
+                return value.getFullYear() + '-' +
+                    String(value.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(value.getDate()).padStart(2, '0');
+            }
+            if (typeof value === 'number' && value > 20000 && value < 80000) {
+                // Nomor seri tanggal Excel
+                const d = new Date(Math.round((value - 25569) * 86400 * 1000));
+                return normalizeTanggalLahir(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+            }
+            const str = String(value).trim();
+            let m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+            m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+            return '';
+        }
+
+        async function addBarcode() {
+            const namaInput = document.getElementById('barcodeNamaSiswa');
+            const nisnInput = document.getElementById('barcodeNisn');
+            const tanggalLahirInput = document.getElementById('barcodeTanggalLahir');
+            const kelasInput = document.getElementById('barcodeKelas');
+            const namaSiswa = namaInput ? namaInput.value.trim() : '';
+            const nisn = nisnInput ? nisnInput.value.replace(/\D/g, '') : '';
+            const tanggalLahir = tanggalLahirInput ? tanggalLahirInput.value : '';
+            const kelas = kelasInput ? kelasInput.value.trim() : '';
+
+            if (!namaSiswa) {
+                showBarcodeError('Nama lengkap siswa tidak boleh kosong!');
+                return;
+            }
+            if (!/^\d{10}$/.test(nisn)) {
+                showBarcodeError('NISN harus 10 digit angka, karena NISN dipakai sebagai barcode!');
+                return;
+            }
+
+            const existingByNisn = barcodeData.find(b => String(b.nisn || b.code) === nisn);
+            const existingByName = barcodeData.find(b => (b.nama || '').toLowerCase() === namaSiswa.toLowerCase());
+            let existing = null;
+            if (existingByNisn && existingByName && String(existingByNisn.id) !== String(existingByName.id)) {
+                showBarcodeError('NISN sudah dipakai siswa lain!');
+                return;
+            } else if (existingByNisn) {
+                if ((existingByNisn.nama || '').toLowerCase() === namaSiswa.toLowerCase()) {
+                    existing = existingByNisn;
+                } else {
+                    showBarcodeError('NISN sudah dipakai siswa lain!');
+                    return;
+                }
+            } else {
+                existing = existingByName || null;
+            }
+
+            if (existing && !confirm('Data siswa ' + existing.nama + ' sudah ada. Perbarui datanya?')) return;
+
+            try {
+                let fotoUrl = existing ? (existing.foto || null) : null;
+                if (pendingFotoSiswa) {
+                    fotoUrl = await unggahGambar(pendingFotoSiswa, 'siswa/' + nisn + '.jpg');
+                }
+                const payload = {
+                    nisn: nisn,
+                    nama: namaSiswa,
+                    tanggal_lahir: tanggalLahir || null,
+                    kelas: kelas,
+                    foto_url: fotoUrl,
+                    updated_at: new Date().toISOString()
+                };
+                let row;
+                if (existing) {
+                    const { data, error } = await getSupabase().from('siswa')
+                        .update(payload).eq('id', existing.id).select().single();
+                    if (error) throw error;
+                    row = data;
+                    Object.assign(existing, mapSiswa(row));
+                } else {
+                    const { data, error } = await getSupabase().from('siswa')
+                        .insert(payload).select().single();
+                    if (error) throw error;
+                    row = data;
+                    barcodeData.push(mapSiswa(row));
+                }
+            } catch (error) {
+                if (error && (error.code === '23505' || /duplicate|unique/i.test(error.message || ''))) {
+                    showBarcodeError('NISN sudah dipakai siswa lain!');
+                } else {
+                    showBarcodeError(pesanError(error, 'Gagal menyimpan data siswa ke server.'));
+                }
+                return;
+            }
+
+            showBarcodeSuccess(existing
+                ? 'Data siswa ' + namaSiswa + ' berhasil diperbarui!'
+                : 'Siswa ' + namaSiswa + ' berhasil didaftarkan dengan barcode NISN ' + nisn + '!');
+            if (namaInput) namaInput.value = '';
+            if (nisnInput) nisnInput.value = '';
+            if (tanggalLahirInput) tanggalLahirInput.value = '';
+            if (kelasInput) kelasInput.value = '';
+            const fotoInput = document.getElementById('barcodeFoto');
+            if (fotoInput) fotoInput.value = '';
+            pendingFotoSiswa = '';
+            const preview = document.getElementById('fotoSiswaPreview');
+            if (preview) preview.style.display = 'none';
+            loadBarcodeList();
+            loadAdminData();
+        }
+
+        async function deleteBarcode(id) {
+            const siswa = barcodeData.find(b => String(b.id) === String(id));
+            if (!siswa) return;
+            if (!confirm('Yakin ingin menghapus data siswa ini?')) return;
+            try {
+                const { error } = await getSupabase().from('siswa').delete().eq('id', siswa.id);
+                if (error) throw error;
+                // Hapus foto di storage; kegagalan di sini tidak membatalkan hapus data.
+                try {
+                    await getSupabase().storage.from('foto').remove(['siswa/' + siswa.nisn + '.jpg']);
+                } catch (e) { /* abaikan */ }
+            } catch (error) {
+                showBarcodeError(pesanError(error, 'Gagal menghapus data siswa di server.'));
+                return;
+            }
+            barcodeData = barcodeData.filter(b => String(b.id) !== String(id));
+            absenData = absenData.filter(a => String(a.siswaId) !== String(id));
+            selectedSiswaIds.delete(String(id));
+            loadBarcodeList();
+            loadAdminData();
+            showBarcodeSuccess('Data siswa berhasil dihapus.');
+        }
+
+        function getFilteredBarcodeData() {
+            const cariInput = document.getElementById('cariSiswa');
+            const filterKelas = document.getElementById('filterKelasSiswa');
+            const cari = cariInput ? cariInput.value.trim().toLowerCase() : '';
+            const kelas = filterKelas ? filterKelas.value : '';
+            return barcodeData.filter(function(b) {
+                if (kelas && String(b.kelas || '') !== kelas) return false;
+                if (!cari) return true;
+                return String(b.nama || '').toLowerCase().includes(cari) ||
+                    String(b.nisn || b.code || '').toLowerCase().includes(cari);
+            });
+        }
+
+        function populateFilterKelas() {
+            const select = document.getElementById('filterKelasSiswa');
+            if (!select) return;
+            const current = select.value;
+            const kelasList = [...new Set(barcodeData.map(b => String(b.kelas || '').trim()).filter(Boolean))]
+                .sort((a, b) => a.localeCompare(b, 'id-ID', { numeric: true }));
+            select.innerHTML = '<option value="">Kelas: Semua</option>' +
+                kelasList.map(k => '<option value="' + escapeHtml(k) + '">Kelas ' + escapeHtml(k) + '</option>').join('');
+            if (kelasList.includes(current)) select.value = current;
+        }
+
+        function updatePilihanCetak() {
+            // Buang pilihan yang datanya sudah tidak ada
+            const ids = new Set(barcodeData.map(b => String(b.id)));
+            [...selectedSiswaIds].forEach(id => { if (!ids.has(id)) selectedSiswaIds.delete(id); });
+            const info = document.getElementById('pilihanCetakInfo');
+            if (info) info.textContent = selectedSiswaIds.size + ' dari ' + barcodeData.length + ' siswa dipilih';
+            const btn = document.getElementById('btnCetakTerpilih');
+            if (btn) {
+                btn.textContent = '🖨️ Cetak Terpilih (' + selectedSiswaIds.size + ')';
+                btn.disabled = selectedSiswaIds.size === 0;
+            }
+            const visible = getFilteredBarcodeData();
+            const pilihSemua = document.getElementById('pilihSemuaSiswa');
+            if (pilihSemua) {
+                pilihSemua.checked = visible.length > 0 && visible.every(b => selectedSiswaIds.has(String(b.id)));
+            }
+        }
+
+        function togglePilihSiswa(id, checked) {
+            if (checked) selectedSiswaIds.add(String(id));
+            else selectedSiswaIds.delete(String(id));
+            loadBarcodeList();
+        }
+
+        function togglePilihSemua(checkbox) {
+            getFilteredBarcodeData().forEach(function(b) {
+                if (checkbox.checked) selectedSiswaIds.add(String(b.id));
+                else selectedSiswaIds.delete(String(b.id));
+            });
+            loadBarcodeList();
+        }
+
+        function loadBarcodeList() {
+            var tbody = document.getElementById('barcodeListBody');
+            if (!tbody) return;
+            populateFilterKelas();
+
+            var totalEl = document.getElementById('barcodeTotal');
+            if (totalEl) totalEl.textContent = barcodeData.length + ' siswa terdaftar';
+
+            var visible = getFilteredBarcodeData();
+            if (visible.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">' +
+                    (barcodeData.length === 0 ? 'Belum ada siswa terdaftar' : 'Tidak ada siswa yang cocok dengan pencarian/filter') +
+                    '</td></tr>';
+                updatePilihanCetak();
+                return;
+            }
+
+            tbody.innerHTML = visible.map(function(b) {
+                var terpilih = selectedSiswaIds.has(String(b.id));
+                var fotoCell = b.foto
+                    ? '<img class="foto-thumb" src="' + escapeHtml(b.foto) + '" alt="Foto ' + escapeHtml(b.nama || 'siswa') + '">'
+                    : '<div class="foto-placeholder">Belum ada foto</div>';
+                return '<tr' + (terpilih ? ' class="siswa-terpilih"' : '') + '>' +
+                    '<td><input type="checkbox" class="siswa-checkbox" ' + (terpilih ? 'checked ' : '') +
+                        'onchange="togglePilihSiswa(\'' + b.id + '\', this.checked)" title="Pilih untuk dicetak"></td>' +
+                    '<td><canvas class="datamatrixThumb" width="96" height="96" title="Klik untuk unduh PNG barcode" style="display: block; width: 96px; height: 96px; image-rendering: pixelated; background: #fff; cursor: pointer;"></canvas></td>' +
+                    '<td><div style="display: flex; align-items: center; gap: 10px;">' + fotoCell +
+                        '<button class="btn-primary" style="padding: 6px 12px; font-size: 0.85em;" onclick="pilihFotoSiswa(\' + b.id + \')">' +
+                        (b.foto ? 'Ganti' : 'Unggah') + '</button></div></td>' +
+                    '<td>' + escapeHtml(b.nama || '-') + '</td>' +
+                    '<td><code>' + escapeHtml(b.nisn || '-') + '</code></td>' +
+                    '<td>' + escapeHtml(b.kelas || '-') + '</td>' +
+                    '<td><div style="display: flex; flex-direction: column; gap: 6px;">' +
+                        '<button class="btn-orange" style="padding: 6px 12px; font-size: 0.85em;" onclick="cetakKartuSatu(\' + b.id + \')">🖨️ Cetak</button>' +
+                        '<button class="btn-secondary" style="padding: 6px 12px; font-size: 0.85em; flex: none;" onclick="deleteBarcode(\' + b.id + \')">🗑️ Hapus</button>' +
+                    '</div></td>' +
+                '</tr>';
+            }).join('');
+
+            tbody.querySelectorAll('canvas.datamatrixThumb').forEach(function(canvas, index) {
+                var item = visible[index];
+                if (!item) return;
+                canvas.dataset.code = item.code;
+                canvas.dataset.nama = item.nama || '';
+                canvas.addEventListener('click', function() {
+                    downloadDataMatrix(canvas.dataset.code, canvas.dataset.nama);
+                });
+                drawDataMatrix(canvas, item.code, 4);
+            });
+            updatePilihanCetak();
+        }
+
+        // ---- Cetak kartu siswa 9,6 x 6,0 cm, 8 kartu per lembar A4 ----
+        function getSchoolSettings() {
+            return {
+                namaSekolah: schoolSettings.namaSekolah || 'SDN PANONGAN 1',
+                alamatSekolah: schoolSettings.alamatSekolah || '',
+                namaKepalaSekolah: schoolSettings.namaKepalaSekolah || '',
+                logo: schoolSettings.logo || '',
+                tandaTangan: schoolSettings.tandaTangan || ''
+            };
+        }
+
+        function dataMatrixDataUrl(code) {
+            const canvas = document.createElement('canvas');
+            bwipjs.toCanvas(canvas, {
+                bcid: 'datamatrix',
+                text: String(code),
+                scale: 8,
+                paddingwidth: 1,
+                paddingheight: 1,
+                backgroundcolor: 'FFFFFF'
+            });
+            return canvas.toDataURL('image/png');
+        }
+
+        function buildKartuHtml(siswa, settings) {
+            const logoHtml = settings.logo
+                ? '<img class="kop-logo" src="' + escapeHtml(settings.logo) + '" alt="">'
+                : '<div class="kop-logo kop-logo-kosong">📋</div>';
+            const fotoHtml = siswa.foto
+                ? '<img class="foto" src="' + escapeHtml(siswa.foto) + '" alt="">'
+                : '<div class="foto foto-kosong">FOTO<br>SISWA</div>';
+            const ttdImg = settings.tandaTangan
+                ? '<img class="ttd-img" src="' + escapeHtml(settings.tandaTangan) + '" alt="">'
+                : '<div class="ttd-img"></div>';
+            const namaSiswa = String(siswa.nama || '-');
+            const ukuranNama = namaSiswa.length > 40 ? '7pt' : (namaSiswa.length > 28 ? '7.5pt' : '8.5pt');
+            return '<div class="kartu">' +
+                '<div class="kop">' + logoHtml +
+                    '<div><div class="nama-sekolah">' + escapeHtml(settings.namaSekolah) + '</div>' +
+                    (settings.alamatSekolah ? '<div class="alamat-sekolah">' + escapeHtml(settings.alamatSekolah) + '</div>' : '') +
+                    '</div></div>' +
+                '<div class="isi">' +
+                    '<div class="kiri">' + fotoHtml +
+                        '<img class="barcode" src="' + dataMatrixDataUrl(siswa.code) + '" alt="">' +
+                        '<div class="kode">' + escapeHtml(siswa.nisn || siswa.code || '') + '</div>' +
+                    '</div>' +
+                    '<div class="tengah">' +
+                        '<div class="judul">KARTU ABSENSI SISWA</div>' +
+                        '<table class="data">' +
+                            '<tr><td class="label">Nama Lengkap</td><td class="titik">:</td><td class="nilai" style="font-size: ' + ukuranNama + ';">' + escapeHtml(namaSiswa) + '</td></tr>' +
+                            '<tr><td class="label">NISN</td><td class="titik">:</td><td class="nilai">' + escapeHtml(siswa.nisn || siswa.code || '-') + '</td></tr>' +
+                            '<tr><td class="label">Tanggal Lahir</td><td class="titik">:</td><td class="nilai">' + escapeHtml(formatTanggalLahirPanjang(siswa.tanggalLahir)) + '</td></tr>' +
+                            '<tr><td class="label">Kelas</td><td class="titik">:</td><td class="nilai">' + escapeHtml(siswa.kelas || '-') + '</td></tr>' +
+                        '</table>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="ttd"><div>Kepala Sekolah,</div>' + ttdImg +
+                    '<div class="nama-kepsek">' + escapeHtml(settings.namaKepalaSekolah || '(Nama Kepala Sekolah)') + '</div>' +
+                '</div>' +
+            '</div>';
+        }
+
+        function cetakKartu(list) {
+            if (!list || list.length === 0) {
+                alert('Belum ada siswa yang dipilih untuk dicetak.');
+                return;
+            }
+            if (typeof bwipjs === 'undefined' || !bwipjs.toCanvas) {
+                alert('Library barcode belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+                return;
+            }
+            const settings = getSchoolSettings();
+            let cardsHtml = '';
+            try {
+                cardsHtml = list.map(siswa => buildKartuHtml(siswa, settings)).join('');
+            } catch (e) {
+                alert('Gagal membuat kartu. Periksa NISN siswa yang akan dicetak.');
+                return;
+            }
+            const printWindow = window.open('', '', 'height=900,width=800');
+            if (!printWindow) {
+                alert('Jendela cetak diblokir browser. Izinkan pop-up untuk halaman ini, lalu coba lagi.');
+                return;
+            }
+            printWindow.document.write(
+                '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">' +
+                '<title>Kartu Siswa - ' + escapeHtml(settings.namaSekolah) + '</title><style>' +
+                '* { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
+                'body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }' +
+                '@page { size: A4 portrait; margin: 6mm; }' +
+                '.lembar { display: grid; grid-template-columns: repeat(2, 96mm); column-gap: 4mm; row-gap: 5mm; justify-content: center; }' +
+                '.kartu { position: relative; width: 96mm; height: 60mm; border: 0.4mm solid #b9c4e8; border-radius: 4mm; overflow: hidden; background: #fff; page-break-inside: avoid; break-inside: avoid; }' +
+                '.kartu::after { content: ""; position: absolute; right: -22mm; bottom: -30mm; width: 72mm; height: 48mm; border-radius: 50%; background: #e8ecf8; }' +
+                '.kop { position: relative; z-index: 1; height: 13mm; background: linear-gradient(90deg, #1b2a6b, #101848); color: #fff; display: flex; align-items: center; gap: 3mm; padding: 0 4mm; }' +
+                '.kop-logo { width: 10mm; height: 10mm; object-fit: contain; background: #fff; border-radius: 50%; padding: 0.7mm; flex: none; }' +
+                '.kop-logo-kosong { display: flex; align-items: center; justify-content: center; font-size: 14pt; padding: 0; }' +
+                '.nama-sekolah { font-size: 13pt; font-weight: 800; line-height: 1.05; }' +
+                '.alamat-sekolah { font-size: 7.5pt; color: #cdd6f5; margin-top: 0.6mm; }' +
+                '.isi { position: relative; z-index: 1; display: flex; gap: 3.5mm; padding: 2.5mm 4mm 0; }' +
+                '.kiri { width: 19mm; flex: none; text-align: center; }' +
+                '.foto { width: 18mm; height: 21mm; object-fit: cover; border-radius: 2mm; border: 0.3mm solid #d5dbe9; display: block; margin: 0 auto; }' +
+                '.foto-kosong { background: #b2cdda; color: #fff; font-size: 7pt; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; }' +
+                '.tengah { flex: 1; min-width: 0; }' +
+                '.judul { font-size: 11pt; font-weight: 800; color: #1b2a6b; margin-bottom: 2.2mm; white-space: nowrap; }' +
+                '.data { border-collapse: collapse; font-size: 8.5pt; color: #282828; }' +
+                '.data td { padding: 0.9mm 0; vertical-align: top; line-height: 1.25; }' +
+                '.data .label { width: 22mm; }' +
+                '.data .titik { width: 3mm; }' +
+                '.data .nilai { font-weight: 700; }' +
+                '.barcode { width: 19mm; height: 19mm; image-rendering: pixelated; background: #fff; display: block; margin: 1.5mm auto 0; }' +
+                '.kode { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.3mm; margin-top: 0.7mm; }' +
+                '.ttd { position: absolute; z-index: 1; right: 4mm; bottom: 2.2mm; width: 34mm; text-align: center; font-size: 7.5pt; color: #282828; }' +
+                '.ttd-img { height: 8mm; max-width: 30mm; object-fit: contain; display: block; margin: 0.5mm auto 0; }' +
+                '.nama-kepsek { font-weight: 700; border-top: 0.3mm solid #a0aac3; padding-top: 0.8mm; }' +
+                '</style></head><body><div class="lembar">' + cardsHtml + '</div>' +
+                '<script>window.onload = function() { window.print(); };<\/script>' +
+                '</body></html>'
+            );
+            printWindow.document.close();
+        }
+
+        function cetakKartuSatu(id) {
+            const siswa = barcodeData.find(b => String(b.id) === String(id));
+            if (siswa) cetakKartu([siswa]);
+        }
+
+        function cetakKartuTerpilih() {
+            cetakKartu(barcodeData.filter(b => selectedSiswaIds.has(String(b.id))));
+        }
+
+        function cetakSemuaKartu() {
+            const list = barcodeData.slice().sort((a, b) =>
+                String(a.kelas || '').localeCompare(String(b.kelas || ''), 'id-ID', { numeric: true }) ||
+                String(a.nama || '').localeCompare(String(b.nama || ''), 'id-ID'));
+            cetakKartu(list);
+        }
+
+        function drawDataMatrix(canvas, code, scale) {
+            const fallback = function() {
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                canvas.width = 96;
+                canvas.height = 96;
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, 96, 96);
+                ctx.fillStyle = '#333';
+                ctx.font = '11px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(code), 48, 44);
+                ctx.font = '9px sans-serif';
+                ctx.fillText('(library belum dimuat)', 48, 60);
+            };
+            if (typeof bwipjs === 'undefined' || !bwipjs.toCanvas) {
+                fallback();
+                return;
+            }
+            try {
+                const rendered = bwipjs.toCanvas(canvas, {
+                    bcid: 'datamatrix',
+                    text: String(code),
+                    scale: scale || 4,
+                    paddingwidth: 1,
+                    paddingheight: 1,
+                    backgroundcolor: 'FFFFFF'
+                });
+                if (rendered && typeof rendered.catch === 'function') rendered.catch(fallback);
+            } catch (e) {
+                fallback();
+            }
+        }
+
+        function downloadDataMatrix(code, nama) {
+            if (typeof bwipjs === 'undefined' || !bwipjs.toCanvas) {
+                alert('Library barcode belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            try {
+                bwipjs.toCanvas(canvas, {
+                    bcid: 'datamatrix',
+                    text: String(code),
+                    scale: 10,
+                    paddingwidth: 1,
+                    paddingheight: 1,
+                    backgroundcolor: 'FFFFFF'
+                });
+            } catch (e) {
+                alert('Gagal membuat gambar barcode untuk kode ' + code + '.');
+                return;
+            }
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL('image/png');
+            link.download = 'barcode-' + String(code).replace(/[^A-Za-z0-9_-]+/g, '_') + '.png';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        function importBarcodeXlsx() {
+            const input = document.getElementById('barcodeImportFile');
+            if (!input) return;
+
+            if (typeof XLSX === 'undefined') {
+                alert('Library Excel belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+                return;
+            }
+
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                try {
+                    const workbook = XLSX.read(e.target.result, { type: 'array', cellDates: true });
+                    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+                    if (!rows.length) {
+                        alert('File kosong atau hanya berisi header.');
+                        return;
+                    }
+
+                    const rawHeaders = Object.keys(rows[0]);
+                    const headerMap = {};
+                    rawHeaders.forEach(h => { headerMap[String(h).toLowerCase().trim()] = h; });
+                    const headers = rawHeaders.map(h => String(h).toLowerCase().trim());
+                    const findColumn = (...keywords) => {
+                        const key = headers.find(h => keywords.some(k => h.includes(k)));
+                        return key ? headerMap[key] : null;
+                    };
+
+                    const nisnCol = findColumn('nisn');
+                    const namaCol = findColumn('nama');
+                    const tanggalLahirCol = findColumn('tanggal lahir', 'tgl lahir', 'lahir');
+                    const kelasCol = findColumn('kelas', 'divisi', 'class');
+
+                    if (!nisnCol || !namaCol) {
+                        alert('Kolom "Nama Siswa" dan "NISN" tidak ditemukan.\nGunakan header: Nama Siswa, NISN, Tanggal Lahir, Kelas.');
+                        return;
+                    }
+
+                    let added = 0;
+                    let updated = 0;
+                    let skipped = 0;
+                    const errors = [];
+                    const payloadUpsert = [];
+                    const payloadPerbaruiId = [];
+
+                    rows.forEach((row, index) => {
+                        const nama = String(row[namaCol] == null ? '' : row[namaCol]).trim();
+                        const nisn = String(row[nisnCol] == null ? '' : row[nisnCol]).replace(/\D/g, '');
+                        const tanggalLahir = tanggalLahirCol ? normalizeTanggalLahir(row[tanggalLahirCol]) : '';
+                        const kelas = kelasCol ? String(row[kelasCol] == null ? '' : row[kelasCol]).trim() : '';
+
+                        if (!nama && !nisn) {
+                            skipped++;
+                            errors.push('Baris ' + (index + 2) + ' kosong.');
+                            return;
+                        }
+                        if (!nama) {
+                            skipped++;
+                            errors.push('Baris ' + (index + 2) + ' tidak memiliki nama siswa.');
+                            return;
+                        }
+                        if (!/^\d{10}$/.test(nisn)) {
+                            skipped++;
+                            errors.push('Baris ' + (index + 2) + ' NISN harus 10 digit angka.');
+                            return;
+                        }
+
+                        const existingByNisn = barcodeData.find(b => String(b.nisn || b.code) === nisn);
+                        const existingByName = barcodeData.find(b => (b.nama || '').toLowerCase() === nama.toLowerCase());
+                        if (existingByNisn && existingByName && String(existingByNisn.id) !== String(existingByName.id)) {
+                            skipped++;
+                            errors.push('Baris ' + (index + 2) + ' NISN sudah dipakai siswa lain.');
+                            return;
+                        }
+                        if (existingByNisn && (existingByNisn.nama || '').toLowerCase() !== nama.toLowerCase()) {
+                            skipped++;
+                            errors.push('Baris ' + (index + 2) + ' NISN sudah dipakai siswa lain.');
+                            return;
+                        }
+
+                        // foto_url sengaja tidak disertakan agar foto lama tidak tertimpa.
+                        const payload = {
+                            nisn: nisn,
+                            nama: nama,
+                            // Kunci dibuat seragam untuk upsert massal; tanggal lama
+                            // dipertahankan bila kolom Excel kosong.
+                            tanggal_lahir: tanggalLahir || (existingByNisn ? (existingByNisn.tanggalLahir || null) : null),
+                            kelas: kelas,
+                            updated_at: new Date().toISOString()
+                        };
+                        if (existingByNisn) {
+                            payloadUpsert.push(payload);
+                            updated++;
+                        } else if (existingByName) {
+                            payloadPerbaruiId.push({ id: existingByName.id, payload: payload });
+                            updated++;
+                        } else {
+                            payloadUpsert.push(payload);
+                            added++;
+                        }
+                    });
+
+                    // NISN yang sama muncul dua kali di file: pakai baris terakhir.
+                    const upsertUnik = Array.from(new Map(payloadUpsert.map(function(item) {
+                        return [item.nisn, item];
+                    })).values());
+                    if (upsertUnik.length) {
+                        const { error } = await getSupabase().from('siswa')
+                            .upsert(upsertUnik, { onConflict: 'nisn' });
+                        if (error) throw error;
+                    }
+                    for (const item of payloadPerbaruiId) {
+                        const payloadUpdate = Object.assign({}, item.payload);
+                        if (!payloadUpdate.tanggal_lahir) delete payloadUpdate.tanggal_lahir;
+                        const { error } = await getSupabase().from('siswa')
+                            .update(payloadUpdate).eq('id', item.id);
+                        if (error) throw error;
+                    }
+                    await muatSemuaData();
+                    loadBarcodeList();
+                    loadAdminData();
+
+                    let message = 'Impor selesai: ' + added + ' ditambah, ' + updated + ' diperbarui, ' + skipped + ' dilewati.';
+                    message += '\nFoto siswa diunggah manual lewat tabel daftar siswa.';
+                    if (errors.length) {
+                        message += '\n\n' + errors.slice(0, 10).join('\n') + (errors.length > 10 ? '\nDan ' + (errors.length - 10) + ' lagi...' : '');
+                    }
+                    alert(message);
+                    showBarcodeSuccess('Impor Excel berhasil: ' + added + ' ditambah, ' + updated + ' diperbarui, ' + skipped + ' dilewati.');
+                } catch (error) {
+                    console.error('Impor Excel error:', error);
+                    alert(error && /failed to fetch|network/i.test(error.message || '')
+                        ? 'Tidak bisa terhubung ke server. Periksa koneksi internet, lalu coba lagi.'
+                        : 'Gagal membaca file Excel atau menyimpan ke server. Pastikan file .xlsx atau .xls valid dan koneksi internet aktif.');
+                } finally {
+                    input.value = '';
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function exportBarcodeXlsx() {
+            if (typeof XLSX === 'undefined') {
+                alert('Library Excel belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+                return;
+            }
+            if (barcodeData.length === 0) {
+                alert('Belum ada data siswa untuk diekspor.');
+                return;
+            }
+            const rows = [['Nama Siswa', 'NISN', 'Tanggal Lahir', 'Kelas']];
+            barcodeData.forEach(b => {
+                rows.push([
+                    b.nama || '',
+                    b.nisn || '',
+                    b.tanggalLahir ? formatLocalDate(b.tanggalLahir) : '',
+                    b.kelas || ''
+                ]);
+            });
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            worksheet['!cols'] = [{ wch: 28 }, { wch: 16 }, { wch: 16 }, { wch: 12 }];
+            Object.keys(worksheet).filter(k => /^B\d+$/.test(k)).forEach(k => { worksheet[k].z = '@'; });
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Siswa');
+            XLSX.writeFile(workbook, 'data-siswa.xlsx');
+            showBarcodeSuccess('Ekspor Excel berhasil.');
+        }
+
+        function downloadTemplate() {
+            if (typeof XLSX === 'undefined') {
+                alert('Library Excel belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+                return;
+            }
+            const rows = [
+                ['Nama Siswa', 'NISN', 'Tanggal Lahir', 'Kelas'],
+                ['Andi Pratama', '0012345678', '14/05/2014', '6A']
+            ];
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            worksheet['!cols'] = [{ wch: 28 }, { wch: 16 }, { wch: 16 }, { wch: 12 }];
+            Object.keys(worksheet).filter(k => /^B\d+$/.test(k)).forEach(k => { worksheet[k].z = '@'; });
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Siswa');
+            XLSX.writeFile(workbook, 'template-data-siswa.xlsx');
+            showBarcodeSuccess('Template Excel berhasil diunduh.');
+        }
+
+        let modeLaporan = 'harian';
+        let statusLaporanHarian = 'hadir';
+
+        function setModeLaporan(mode) {
+            modeLaporan = mode;
+            ['Harian', 'Mingguan', 'Bulanan'].forEach(function(nama) {
+                const btn = document.getElementById('modeLaporan' + nama);
+                if (btn) btn.classList.toggle('active', nama.toLowerCase() === mode);
+            });
+            const tanggalInput = document.getElementById('filterTanggal');
+            const bulanInput = document.getElementById('filterBulan');
+            if (tanggalInput) tanggalInput.style.display = mode === 'bulanan' ? 'none' : '';
+            if (bulanInput) bulanInput.style.display = mode === 'bulanan' ? '' : 'none';
+            filterLaporan();
+        }
+
+        function setStatusLaporanHarian(status) {
+            statusLaporanHarian = status;
+            filterLaporan();
+        }
+
+        function siswaUntukLaporan(kelasFilter) {
+            return barcodeData
+                .filter(b => !kelasFilter || String(b.kelas || '') === kelasFilter)
+                .slice()
+                .sort((a, b) => String(a.kelas || '').localeCompare(String(b.kelas || ''), 'id-ID') ||
+                    String(a.nama || '').localeCompare(String(b.nama || ''), 'id-ID'));
+        }
+
+        function absenPadaTanggal(tanggal) {
+            const map = {};
+            absenData.forEach(a => {
+                if (a.type === 'Masuk' && a.date === tanggal && a.code) {
+                    map[String(a.code).toLowerCase()] = a;
+                }
+            });
+            return map;
+        }
+
+        function formatTanggalPanjang(tanggal) {
+            const parts = String(tanggal || '').split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return String(tanggal || '-');
+            return new Date(parts[0], parts[1] - 1, parts[2])
+                .toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function kartuRingkasan(label, nilai, kelasCss) {
+            return '<div class="laporan-kartu ' + (kelasCss || '') + '"><div class="label">' +
+                escapeHtml(label) + '</div><div class="nilai">' + escapeHtml(String(nilai)) + '</div></div>';
+        }
+
+        function dataLaporanHarian(tanggal, kelasFilter) {
+            const siswa = siswaUntukLaporan(kelasFilter);
+            const absen = absenPadaTanggal(tanggal);
+            const hadir = [];
+            const belum = [];
+            siswa.forEach(b => {
+                const rec = absen[String(b.code).toLowerCase()] || absen[String(b.nisn || '').toLowerCase()];
+                if (rec) hadir.push({ nama: b.nama || '-', nisn: b.nisn || b.code || '-', kelas: b.kelas || '-', jam: rec.time || '-' });
+                else belum.push({ nama: b.nama || '-', nisn: b.nisn || b.code || '-', kelas: b.kelas || '-' });
+            });
+            hadir.sort((a, b) => String(a.jam).localeCompare(String(b.jam)));
+            return { total: siswa.length, hadir, belum };
+        }
+
+        function seninDariTanggal(tanggal) {
+            const parts = String(tanggal || '').split('-').map(Number);
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            const geser = (d.getDay() + 6) % 7; // Senin = awal minggu
+            d.setDate(d.getDate() - geser);
+            return d;
+        }
+
+        function dataLaporanMingguan(tanggal, kelasFilter) {
+            const senin = seninDariTanggal(tanggal);
+            const hari = [];
+            for (let i = 0; i < 6; i++) {
+                const d = new Date(senin);
+                d.setDate(senin.getDate() + i);
+                hari.push(getLocalDateString(d));
+            }
+            const absenPerHari = hari.map(absenPadaTanggal);
+            const siswa = siswaUntukLaporan(kelasFilter).map(b => {
+                const tanda = absenPerHari.map(map =>
+                    !!(map[String(b.code).toLowerCase()] || map[String(b.nisn || '').toLowerCase()]));
+                return { nama: b.nama || '-', kelas: b.kelas || '-', tanda, total: tanda.filter(Boolean).length };
+            });
+            const totalKehadiran = siswa.reduce((sum, b) => sum + b.total, 0);
+            return {
+                hari, siswa, totalKehadiran,
+                rataRata: Math.round(totalKehadiran / 6 * 10) / 10
+            };
+        }
+
+        function laporanPerBulan(bulan, kelasFilter) {
+            const data = {};
+            absenData.forEach(a => {
+                if (a.type !== 'Masuk' || !a.date || !a.date.startsWith(bulan)) return;
+                if (kelasFilter && String(a.kelas || '') !== kelasFilter) return;
+                const key = personKey(a);
+                if (!data[key]) data[key] = { nama: a.name || '-', kelas: a.kelas || a.nip || '-', tanggal: [] };
+                if (!data[key].tanggal.includes(a.date)) data[key].tanggal.push(a.date);
+            });
+            return Object.values(data)
+                .map(d => ({ nama: d.nama, kelas: d.kelas, tanggal: d.tanggal.slice().sort() }))
+                .sort((a, b) => a.nama.localeCompare(b.nama, 'id-ID'));
+        }
+
+        function isiFilterKelasLaporan() {
+            const select = document.getElementById('filterKelasLaporan');
+            if (!select) return '';
+            const terpilih = select.value;
+            const kelasList = Array.from(new Set(barcodeData.map(b => String(b.kelas || '')).filter(Boolean)))
+                .sort((a, b) => a.localeCompare(b, 'id-ID'));
+            select.innerHTML = '<option value="">Kelas: Semua</option>' + kelasList.map(k =>
+                '<option value="' + escapeHtml(k) + '"' + (k === terpilih ? ' selected' : '') + '>Kelas ' + escapeHtml(k) + '</option>'
+            ).join('');
+            return kelasList.includes(terpilih) ? terpilih : '';
+        }
+
+        function tabelLaporanHtml(headers, rowsHtml, colspan, pesanKosong) {
+            return '<div class="table-scroll"><table class="log-table"><thead><tr>' +
+                headers.map(h => '<th>' + escapeHtml(h) + '</th>').join('') +
+                '</tr></thead><tbody>' +
+                (rowsHtml || '<tr><td colspan="' + colspan + '" style="text-align: center;">' + escapeHtml(pesanKosong) + '</td></tr>') +
+                '</tbody></table></div>';
+        }
+
+        function filterLaporan() {
+            const isi = document.getElementById('laporanIsi');
+            if (!isi) return;
+            const kelasFilter = isiFilterKelasLaporan();
+
+            if (modeLaporan === 'bulanan') {
+                const bulanInput = document.getElementById('filterBulan');
+                if (!bulanInput || !bulanInput.value) { alert('Pilih bulan terlebih dahulu!'); return; }
+                const parts = bulanInput.value.split('-').map(Number);
+                const namaBulan = new Date(parts[0], parts[1] - 1, 1)
+                    .toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+                const rows = laporanPerBulan(bulanInput.value, kelasFilter);
+                isi.innerHTML = '<div class="laporan-judul-periode">' + escapeHtml(namaBulan) + '</div>' +
+                    tabelLaporanHtml(['No', 'Nama', 'Kelas', 'Tanggal Kehadiran', 'Total Hadir'],
+                        rows.map((data, idx) => '<tr><td>' + (idx + 1) + '</td><td>' + escapeHtml(data.nama) +
+                            '</td><td>' + escapeHtml(data.kelas) + '</td><td>' +
+                            escapeHtml(data.tanggal.map(formatLocalDate).join(', ')) + '</td><td>' +
+                            data.tanggal.length + ' hari</td></tr>').join(''),
+                        5, 'Tidak ada data pada bulan ini');
+                return;
+            }
+
+            const tanggalInput = document.getElementById('filterTanggal');
+            if (!tanggalInput || !tanggalInput.value) { alert('Pilih tanggal terlebih dahulu!'); return; }
+
+            if (modeLaporan === 'mingguan') {
+                const data = dataLaporanMingguan(tanggalInput.value, kelasFilter);
+                const namaHari = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+                isi.innerHTML =
+                    '<div class="laporan-judul-periode">' + escapeHtml(formatTanggalPanjang(data.hari[0])) +
+                    ' — ' + escapeHtml(formatTanggalPanjang(data.hari[5])) + '</div>' +
+                    '<div class="laporan-ringkasan">' +
+                    kartuRingkasan('Total Siswa', data.siswa.length) +
+                    kartuRingkasan('Rata-rata Hadir per Hari', String(data.rataRata).replace('.', ','), 'hijau') +
+                    kartuRingkasan('Total Kehadiran Seminggu', data.totalKehadiran) +
+                    '</div>' +
+                    tabelLaporanHtml(['No', 'Nama Siswa', 'Kelas'].concat(namaHari).concat(['Total Hadir']),
+                        data.siswa.map((b, idx) => '<tr><td>' + (idx + 1) + '</td><td>' + escapeHtml(b.nama) +
+                            '</td><td>' + escapeHtml(b.kelas) + '</td>' +
+                            b.tanda.map(t => t ? '<td class="tanda-hadir">✓</td>' : '<td class="tanda-tidak">—</td>').join('') +
+                            '<td><strong>' + b.total + ' hari</strong></td></tr>').join(''),
+                        10, 'Belum ada siswa terdaftar');
+                return;
+            }
+
+            // Harian
+            const data = dataLaporanHarian(tanggalInput.value, kelasFilter);
+            const tampilHadir = statusLaporanHarian === 'hadir';
+            const daftar = tampilHadir ? data.hadir : data.belum;
+            isi.innerHTML =
+                '<div class="laporan-judul-periode">' + escapeHtml(formatTanggalPanjang(tanggalInput.value)) + '</div>' +
+                '<div class="laporan-ringkasan">' +
+                kartuRingkasan('Total Siswa', data.total) +
+                kartuRingkasan('Hadir', data.hadir.length, 'hijau') +
+                kartuRingkasan('Belum Absen', data.belum.length, 'merah') +
+                '</div>' +
+                '<div class="admin-controls">' +
+                '<button class="laporan-status-btn' + (tampilHadir ? ' active-hadir' : '') +
+                '" onclick="setStatusLaporanHarian(\'hadir\')">Hadir (' + data.hadir.length + ')</button>' +
+                '<button class="laporan-status-btn' + (!tampilHadir ? ' active-belum' : '') +
+                '" onclick="setStatusLaporanHarian(\'belum\')">Belum Absen (' + data.belum.length + ')</button>' +
+                '</div>' +
+                (tampilHadir
+                    ? tabelLaporanHtml(['No', 'Nama Siswa', 'Kelas', 'NISN', 'Jam Masuk'],
+                        daftar.map((b, idx) => '<tr><td>' + (idx + 1) + '</td><td>' + escapeHtml(b.nama) +
+                            '</td><td>' + escapeHtml(b.kelas) + '</td><td>' + escapeHtml(b.nisn) +
+                            '</td><td><strong>' + escapeHtml(b.jam) + '</strong></td></tr>').join(''),
+                        5, 'Belum ada siswa yang absen pada tanggal ini')
+                    : tabelLaporanHtml(['No', 'Nama Siswa', 'Kelas', 'NISN'],
+                        daftar.map((b, idx) => '<tr><td>' + (idx + 1) + '</td><td>' + escapeHtml(b.nama) +
+                            '</td><td>' + escapeHtml(b.kelas) + '</td><td>' + escapeHtml(b.nisn) + '</td></tr>').join(''),
+                        4, 'Semua siswa sudah absen pada tanggal ini'));
+        }
+
+        function cetakPDF() {
+            const kelasFilter = isiFilterKelasLaporan();
+            const settings = getSchoolSettings();
+            let judul = '';
+            let ringkasan = '';
+            let headers = [];
+            let rows = [];
+
+            if (modeLaporan === 'bulanan') {
+                const bulanInput = document.getElementById('filterBulan');
+                if (!bulanInput || !bulanInput.value) { alert('Pilih bulan terlebih dahulu untuk cetak laporan!'); return; }
+                const parts = bulanInput.value.split('-').map(Number);
+                const namaBulan = new Date(parts[0], parts[1] - 1, 1)
+                    .toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+                judul = 'LAPORAN ABSENSI BULANAN — ' + namaBulan.toUpperCase();
+                headers = ['No', 'Nama', 'Kelas', 'Tanggal Kehadiran', 'Total Hadir'];
+                rows = laporanPerBulan(bulanInput.value, kelasFilter).map((data, idx) =>
+                    [idx + 1, data.nama, data.kelas, data.tanggal.map(formatLocalDate).join(', '), data.tanggal.length + ' hari']);
+            } else {
+                const tanggalInput = document.getElementById('filterTanggal');
+                if (!tanggalInput || !tanggalInput.value) { alert('Pilih tanggal terlebih dahulu untuk cetak laporan!'); return; }
+                if (modeLaporan === 'mingguan') {
+                    const data = dataLaporanMingguan(tanggalInput.value, kelasFilter);
+                    judul = 'LAPORAN ABSENSI MINGGUAN';
+                    ringkasan = formatTanggalPanjang(data.hari[0]) + ' — ' + formatTanggalPanjang(data.hari[5]) +
+                        ' | Total siswa: ' + data.siswa.length +
+                        ' | Rata-rata hadir per hari: ' + String(data.rataRata).replace('.', ',') +
+                        ' | Total kehadiran seminggu: ' + data.totalKehadiran;
+                    headers = ['No', 'Nama Siswa', 'Kelas', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Total Hadir'];
+                    rows = data.siswa.map((b, idx) => [idx + 1, b.nama, b.kelas]
+                        .concat(b.tanda.map(t => t ? '✓' : '—')).concat([b.total + ' hari']));
+                } else {
+                    const data = dataLaporanHarian(tanggalInput.value, kelasFilter);
+                    const tampilHadir = statusLaporanHarian === 'hadir';
+                    judul = tampilHadir ? 'LAPORAN ABSENSI HARIAN — HADIR' : 'DAFTAR SISWA BELUM ABSEN';
+                    ringkasan = formatTanggalPanjang(tanggalInput.value) +
+                        ' | Total siswa: ' + data.total + ' | Hadir: ' + data.hadir.length +
+                        ' | Belum absen: ' + data.belum.length;
+                    if (tampilHadir) {
+                        headers = ['No', 'Nama Siswa', 'Kelas', 'NISN', 'Jam Masuk'];
+                        rows = data.hadir.map((b, idx) => [idx + 1, b.nama, b.kelas, b.nisn, b.jam]);
+                    } else {
+                        headers = ['No', 'Nama Siswa', 'Kelas', 'NISN'];
+                        rows = data.belum.map((b, idx) => [idx + 1, b.nama, b.kelas, b.nisn]);
+                    }
+                }
+            }
+            if (kelasFilter) ringkasan += (ringkasan ? ' | ' : '') + 'Kelas: ' + kelasFilter;
+
+            const printWindow = window.open('', '', 'height=700,width=1000');
+            if (!printWindow) {
+                alert('Jendela cetak diblokir browser. Izinkan pop-up untuk halaman ini, lalu coba lagi.');
+                return;
+            }
+            const tableHtml = '<table><thead><tr>' + headers.map(h => '<th>' + escapeHtml(h) + '</th>').join('') +
+                '</tr></thead><tbody>' +
+                (rows.map(r => '<tr>' + r.map(c => '<td>' + escapeHtml(String(c)) + '</td>').join('') + '</tr>').join('') ||
+                    '<tr><td colspan="' + headers.length + '" style="text-align:center;">Tidak ada data</td></tr>') +
+                '</tbody></table>';
+            printWindow.document.write(
+                '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>' + escapeHtml(judul) + '</title>' +
+                '<style>body{font-family:Arial,sans-serif;padding:24px;color:#222;}h1{font-size:20px;text-align:center;margin:0;}' +
+                'h2{font-size:16px;text-align:center;margin:6px 0 4px;}p{text-align:center;color:#444;margin:4px 0 16px;}' +
+                'table{width:100%;border-collapse:collapse;font-size:13px;}th,td{border:1px solid #999;padding:6px 8px;text-align:left;}' +
+                'th{background:#1b2a6b;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+                '@page{size:A4 portrait;margin:12mm;}</style></head><body>' +
+                '<h1>' + escapeHtml(settings.namaSekolah) + '</h1><h2>' + escapeHtml(judul) + '</h2>' +
+                (ringkasan ? '<p>' + escapeHtml(ringkasan) + '</p>' : '') + tableHtml +
+                '<scr' + 'ipt>window.onload=function(){window.print();};</scr' + 'ipt></body></html>');
+            printWindow.document.close();
+            printWindow.focus();
+        }
+
+        // Admin Functions
+        async function tambahAdmin() {
+            const username = document.getElementById('adminUsername').value.trim().toLowerCase();
+            const role = document.getElementById('adminRole').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (!username || !password) {
+                alert('Username dan password tidak boleh kosong!');
+                return;
+            }
+            if (!/^[a-z0-9._-]+$/.test(username)) {
+                alert('Username hanya boleh huruf kecil, angka, titik, garis bawah, dan tanda hubung.');
+                return;
+            }
+            if (password.length < 6) {
+                alert('Password minimal 6 karakter.');
+                return;
+            }
+            if (users.some(u => String(u.username).toLowerCase() === username)) {
+                alert('Username sudah terdaftar!');
+                return;
+            }
+
+            try {
+                if (typeof supabase === 'undefined' || !supabase.createClient) {
+                    throw new Error('Library Supabase belum dimuat. Pastikan koneksi internet aktif, lalu muat ulang halaman.');
+                }
+                // Client kedua agar sesi admin yang sedang login tidak terganti.
+                const clientBaru = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+                    auth: {
+                        storageKey: 'absensi-tambah-admin',
+                        persistSession: false,
+                        autoRefreshToken: false
+                    }
+                });
+                const { data, error } = await clientBaru.auth.signUp({
+                    email: username + '@absensi.local',
+                    password: password
+                });
+                if (error) throw error;
+                if (!data || !data.user || !data.user.id) {
+                    throw new Error('Akun belum bisa dibuat. Periksa pengaturan konfirmasi email di Supabase.');
+                }
+                const { error: profileError } = await getSupabase().from('profiles').insert({
+                    id: data.user.id,
+                    username: username,
+                    role: role === 'guru' ? 'guru' : 'admin'
+                });
+                if (profileError) throw profileError;
+                await muatSemuaData();
+            } catch (error) {
+                if (/already registered|already exists|duplicate|unique/i.test((error && error.message) || '')) {
+                    alert('Username sudah terdaftar!');
+                } else {
+                    alert(pesanError(error, 'Gagal menambahkan akun.'));
+                }
+                return;
+            }
+
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+            alert('Akun ' + role + ' berhasil ditambahkan!');
+            loadAdminData();
+        }
+
+        async function simpanPengaturan() {
+            const namaSekolah = document.getElementById('namaSekolah').value.trim();
+            const alamatSekolah = document.getElementById('alamatSekolah').value.trim();
+            const namaKepalaSekolah = document.getElementById('namaKepalaSekolah').value.trim();
+
+            if (!namaSekolah) {
+                alert('Nama sekolah tidak boleh kosong!');
+                return;
+            }
+
+            const logoInput = document.getElementById('logoLogoSekolah');
+            const ttdInput = document.getElementById('tandaTanganKepalaSekolah');
+            const logoFile = logoInput && logoInput.files && logoInput.files[0];
+            const ttdFile = ttdInput && ttdInput.files && ttdInput.files[0];
+
+            try {
+                let logoUrl = schoolSettings.logo || null;
+                let tandaTanganUrl = schoolSettings.tandaTangan || null;
+                if (logoFile) {
+                    const dataUrl = await prosesGambar(logoFile, { maxWidth: 400, maxHeight: 400, mime: 'image/png' });
+                    logoUrl = await unggahGambar(dataUrl, 'pengaturan/logo.png');
+                }
+                if (ttdFile) {
+                    const dataUrl = await prosesGambar(ttdFile, { maxWidth: 700, maxHeight: 350, mime: 'image/png' });
+                    tandaTanganUrl = await unggahGambar(dataUrl, 'pengaturan/tanda-tangan.png');
+                }
+                const { error } = await getSupabase().from('pengaturan').upsert({
+                    id: 1,
+                    nama_sekolah: namaSekolah,
+                    alamat_sekolah: alamatSekolah,
+                    nama_kepala_sekolah: namaKepalaSekolah,
+                    logo_url: logoUrl,
+                    tanda_tangan_url: tandaTanganUrl,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: 'id' });
+                if (error) throw error;
+                schoolSettings = {
+                    namaSekolah: namaSekolah,
+                    alamatSekolah: alamatSekolah,
+                    namaKepalaSekolah: namaKepalaSekolah,
+                    logo: logoUrl || '',
+                    tandaTangan: tandaTanganUrl || ''
+                };
+            } catch (error) {
+                alert(pesanError(error, 'Gagal menyimpan pengaturan ke server.'));
+                return;
+            }
+
+            if (logoInput) logoInput.value = '';
+            if (ttdInput) ttdInput.value = '';
+            loadSchoolSettings();
+            alert('Pengaturan berhasil disimpan!');
+        }
+
+        function previewGambarPengaturan(input, previewId, imgId) {
+            const preview = document.getElementById(previewId);
+            const previewImg = document.getElementById(imgId);
+            if (!preview || !previewImg) return;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function previewLogoSekolah(input) {
+            previewGambarPengaturan(input, 'logoPreview', 'logoPreviewImg');
+        }
+
+        function previewTandaTangan(input) {
+            previewGambarPengaturan(input, 'tandaTanganPreview', 'tandaTanganPreviewImg');
+        }
+
+        function loadSchoolSettings() {
+            const settings = getSchoolSettings();
+            const setValue = function(id, value) {
+                const el = document.getElementById(id);
+                if (el) el.value = value || '';
+            };
+            setValue('namaSekolah', settings.namaSekolah);
+            setValue('alamatSekolah', settings.alamatSekolah);
+            setValue('namaKepalaSekolah', settings.namaKepalaSekolah);
+
+            const showPreview = function(previewId, imgId, src) {
+                const preview = document.getElementById(previewId);
+                const previewImg = document.getElementById(imgId);
+                if (!preview || !previewImg) return;
+                if (src) {
+                    previewImg.src = src;
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                    previewImg.removeAttribute('src');
+                }
+            };
+            showPreview('logoPreview', 'logoPreviewImg', settings.logo);
+            showPreview('tandaTanganPreview', 'tandaTanganPreviewImg', settings.tandaTangan);
+            updateSchoolInfo();
+        }
+
+        function updateSchoolInfo() {
+            const settings = getSchoolSettings();
+            const nama = settings.namaSekolah || 'SDN PANONGAN 1';
+            const h1 = document.querySelector('.login-container h1');
+            const schoolNameEl = document.getElementById('schoolNameDisplay');
+            const logo = document.querySelector('.login-container .logo');
+            const logoUrl = settings.logo;
+
+            if (h1) h1.textContent = 'ABSENSI SISWA';
+            if (schoolNameEl) schoolNameEl.textContent = nama;
+            document.title = 'ABSENSI SISWA - ' + nama;
+            if (logo) {
+                if (logoUrl) {
+                    logo.style.backgroundColor = '#fff';
+                    logo.style.backgroundImage = 'url(' + JSON.stringify(logoUrl) + ')';
+                    logo.style.backgroundSize = 'contain';
+                    logo.style.backgroundPosition = 'center';
+                    logo.style.backgroundRepeat = 'no-repeat';
+                    logo.textContent = '';
+                } else {
+                    logo.style.backgroundColor = '';
+                    logo.style.backgroundImage = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                    logo.textContent = '📋';
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>
